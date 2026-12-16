@@ -8,6 +8,8 @@ get back up, and show the essential crown. Other NPCs sharing the same base are 
 Mods control it with a marker item. While the NPC carries it, they are protected. There are no new script commands
 and no Construction Set patch, and the protection is kept in saved games.
 
+**[Download the latest version](https://github.com/MartinREVOL/RefProtected-OBSE64/releases/latest)**
+
 ## Players
 
 On its own, this plugin changes nothing in your game. Install it if a mod you use supports it.
@@ -18,8 +20,22 @@ Requirements:
 - Address Library for OBSE Plugins
 
 Installation:
-1. Copy the `OblivionRemastered` folder from the archive into the game folder.
-2. Start the game with `obse64_loader.exe`.
+1. Install OBSE64 and Address Library first, by following their own pages.
+2. Download `RefProtected-x.x.x.zip` from the [latest release](https://github.com/MartinREVOL/RefProtected-OBSE64/releases/latest). Do not use the green **Code** button: it only gives the source code.
+3. Extract the zip. It contains a folder named `OblivionRemastered`.
+4. In Steam, right-click the game, then *Manage* > *Browse local files*. Copy that folder there and accept the merge.
+5. Check that `OblivionRemastered\Binaries\Win64` now looks like this:
+
+   ```
+   Win64\
+   ├─ obse64_loader.exe
+   ├─ obse64_1_512_105.dll
+   └─ OBSE\Plugins\
+      ├─ versionlib-1-512-105-0.bin   (Address Library)
+      └─ RefProtected.dll
+   ```
+
+6. Start the game with `obse64_loader.exe`, not with the Steam *Play* button.
 
 If you used the old RefProtected build that replaced OBSE64 files, reinstall the original OBSE64 files first.
 
@@ -59,6 +75,8 @@ It should say `3 hooks installed` and list each marker item it found.
 If the game code is not what the plugin expects, it changes nothing and says so in the log.
 
 ## Build
+
+Only needed if you want to change the code.
 
 Install Git, xmake 3 and Visual Studio with the C++ tools, then run `Build.bat`. The result is in the `dist` folder.
 The GitHub workflow builds the same files online.

@@ -8,6 +8,8 @@ se relève, et porte la couronne. Les autres PNJ qui ont la même base ne sont p
 Les mods s'en servent avec un objet marqueur : tant que le PNJ le porte, il est protégé. Il n'y a ni nouvelle commande
 de script, ni patch du Construction Set, et la protection est conservée dans les sauvegardes.
 
+**[Télécharger la dernière version](https://github.com/MartinREVOL/RefProtected-OBSE64/releases/latest)**
+
 ## Joueurs
 
 Seul, ce plugin ne change rien au jeu. Installe-le si un de tes mods le prend en charge.
@@ -18,8 +20,22 @@ Prérequis :
 - Address Library for OBSE Plugins
 
 Installation :
-1. Copie le dossier `OblivionRemastered` de l'archive dans le dossier du jeu.
-2. Lance le jeu avec `obse64_loader.exe`.
+1. Installe d'abord OBSE64 et Address Library, en suivant leurs pages.
+2. Télécharge `RefProtected-x.x.x.zip` dans la [dernière version publiée](https://github.com/MartinREVOL/RefProtected-OBSE64/releases/latest). N'utilise pas le bouton vert **Code** : il ne donne que le code source.
+3. Extrais le zip. Il contient un dossier `OblivionRemastered`.
+4. Dans Steam, clic droit sur le jeu, puis *Gérer* > *Parcourir les fichiers locaux*. Copie ce dossier à cet endroit et accepte la fusion.
+5. Vérifie que `OblivionRemastered\Binaries\Win64` ressemble à ceci :
+
+   ```
+   Win64\
+   ├─ obse64_loader.exe
+   ├─ obse64_1_512_105.dll
+   └─ OBSE\Plugins\
+      ├─ versionlib-1-512-105-0.bin   (Address Library)
+      └─ RefProtected.dll
+   ```
+
+6. Lance le jeu avec `obse64_loader.exe`, pas avec le bouton *Jouer* de Steam.
 
 Si tu utilisais l'ancienne version, qui remplaçait des fichiers d'OBSE64, réinstalle d'abord les fichiers OBSE64 d'origine.
 
@@ -59,6 +75,8 @@ Tu dois y voir `3 hooks installed` et la liste des objets marqueurs trouvés.
 Si le code du jeu n'est pas celui attendu, le plugin ne modifie rien et l'indique dans le log.
 
 ## Compiler
+
+Utile seulement si tu veux modifier le code.
 
 Installe Git, xmake 3 et Visual Studio avec les outils C++, puis lance `Build.bat`. Le résultat est dans `dist`.
 Le workflow GitHub compile les mêmes fichiers en ligne.
