@@ -19,7 +19,7 @@ int main()
 		CHECK(ParseMarkerLine(bad, e) == LineKind::kInvalid && !e);
 	CHECK(EqualsNoCase("My Mod.ESP", "my mod.esp") && !EqualsNoCase("a", "ab"));
 
-	// The two blocks, rebuilt from the instructions described by RefProtected 1.x.
+	// The two blocks, rebuilt from the game instructions.
 	const std::uintptr_t base = 0x140000000, essential = base + 0x065B0D10;
 	const std::uintptr_t death = base + 0x065B9538, icon = base + 0x06580616;
 	std::vector<std::uint8_t> d{ 0x48,0x8B,0xCE, 0xE8,0,0,0,0, 0x84,0xC0, 0x0F,0x84,0,0,0,0 };
@@ -33,7 +33,7 @@ int main()
 
 	CHECK(!FindCall(d.data(), d.size(), death + 1, essential));          // shifted by an update
 	auto old = d; old[0] = 0xE9; for (int i = 5; i < 16; ++i) old[i] = 0x90;
-	CHECK(!FindCall(old.data(), old.size(), death, essential));          // already patched by 1.x
+	CHECK(!FindCall(old.data(), old.size(), death, essential));          // already patched by another mod
 	std::printf(failures ? "%d failure(s)\n" : "all tests passed\n", failures);
 	return failures != 0;
 }

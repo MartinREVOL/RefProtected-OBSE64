@@ -14,7 +14,7 @@
 
 namespace
 {
-	// Addresses for Oblivion Remastered 1.512.105 (Steam), taken from RefProtected 1.x.
+	// Addresses for Oblivion Remastered 1.512.105 (Steam).
 	// OBSE64 refuses to load this DLL on any other game version.
 	constexpr std::size_t kIsEssential = 0x065B0D10;
 
@@ -73,7 +73,7 @@ namespace
 		const auto icon = FindCallSite(kCrosshairIcon);
 		const auto gettingUp = FindCallSite(kGettingUp);
 		if (!death || !icon || !gettingUp) {
-			REX::ERROR("nothing was patched. Is the old RefProtected 1.x runtime still installed?");
+			REX::ERROR("nothing was patched. Is the old RefProtected build (modified OBSE64 files) still installed?");
 			return false;
 		}
 
