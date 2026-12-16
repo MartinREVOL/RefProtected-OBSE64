@@ -1,9 +1,9 @@
-# RefProtected 2 (prototype)
+# RefProtected 2
 
 An OBSE64 plugin that lets a mod protect one specific NPC. A protected NPC uses the game's own essential
 behaviour: they go down instead of dying, and show the essential crown. Other NPCs sharing the same base are not affected.
 
-**Status: not yet compiled or tested in game. Back up your saves.**
+**Status: tested on Oblivion Remastered 1.512.105 (Steam).**
 
 ## Players
 
