@@ -1,0 +1,6 @@
+.xmake/
+build/
+lib/
+dist/
+*.dll
+*.pdb

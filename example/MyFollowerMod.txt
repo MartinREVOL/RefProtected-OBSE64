@@ -1,0 +1,4 @@
+# Put this file in: OblivionRemastered\Binaries\Win64\OBSE\Plugins\RefProtected\
+# One item per line: plugin file name | form ID of the marker item
+# The first two digits of the form ID do not matter.
+MyFollowerMod.esp|000ABC

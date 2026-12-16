@@ -1,0 +1,20 @@
+name: build
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: latest
+      - name: Build
+        shell: cmd
+        run: call Build.bat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RefProtected
+          path: dist/
+          if-no-files-found: error

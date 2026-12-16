@@ -1,0 +1,12 @@
+; Example only: adapt the names to your mod.
+; MyProtectMarker is your marker item. MyFollowerRef is a ref variable holding the recruited NPC.
+
+; --- when the NPC is recruited, or when protection is switched on ---
+if ( MyFollowerRef.GetItemCount MyProtectMarker == 0 )
+	MyFollowerRef.AddItem MyProtectMarker 1
+endif
+
+; --- when the NPC is dismissed, or when protection is switched off ---
+if ( MyFollowerRef.GetItemCount MyProtectMarker > 0 )
+	MyFollowerRef.RemoveItem MyProtectMarker 1
+endif
