@@ -18,3 +18,24 @@ jobs:
           name: RefProtected
           path: dist/
           if-no-files-found: error
+
+  # Pushing a tag such as v1.0.0 also publishes the zip on the Releases page.
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: RefProtected
+          path: package
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          zip_name="RefProtected-${GITHUB_REF_NAME#v}.zip"
+          (cd package && zip -r "../$zip_name" OblivionRemastered)
+          gh release create "$GITHUB_REF_NAME" "$zip_name" --title "RefProtected ${GITHUB_REF_NAME#v}" --notes "Download $zip_name below and follow the installation steps in the README."
