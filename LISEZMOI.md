@@ -1,18 +1,26 @@
 # RefProtected
 
-Un plugin OBSE64 pour Oblivion Remastered qui permet à un mod de protéger **un PNJ précis**.
+**RefProtected est un outil pour les moddeurs.** Il permet à ton mod de protéger un PNJ précis dans Oblivion Remastered,
+par exemple un follower recruté, sans rendre essentielles toutes les copies de ce PNJ.
 
-Un PNJ protégé se comporte comme les personnages essentiels du jeu : il tombe inconscient au lieu de mourir,
-se relève, et porte la couronne. Les autres PNJ qui ont la même base ne sont pas touchés.
+**Joueurs :** installé seul, il ne change rien au jeu. Tu n'en as besoin que si un de tes mods le demande.
 
-Les mods s'en servent avec un objet marqueur : tant que le PNJ le porte, il est protégé. Il n'y a ni nouvelle commande
-de script, ni patch du Construction Set, et la protection est conservée dans les sauvegardes.
+- [Comment l'installer en tant que joueur ?](#comment-linstaller-en-tant-que-joueur-)
+- [Comment l'ajouter à mon mod ?](#comment-lajouter-à-mon-mod-)
 
 **[Télécharger la dernière version](https://github.com/MartinREVOL/RefProtected-OBSE64/releases/latest)**
 
-## Joueurs
+## À quoi ça sert ?
 
-Seul, ce plugin ne change rien au jeu. Installe-le si un de tes mods le prend en charge.
+Un PNJ protégé se comporte comme les personnages essentiels du jeu : il tombe inconscient au lieu de mourir,
+se relève, et porte la couronne. Les autres PNJ qui ont la même base meurent normalement.
+
+Ton mod donne au PNJ un objet invisible, appelé *objet marqueur*. Tant que le PNJ le porte, il est protégé.
+Il n'y a ni nouvelle commande de script, ni patch du Construction Set, et la protection est conservée dans les sauvegardes.
+
+## Comment l'installer en tant que joueur ?
+
+Installe ces fichiers et le mod qui les demande. Il n'y a rien à configurer.
 
 Prérequis :
 - Oblivion Remastered **1.512.105** (Steam)
@@ -41,7 +49,9 @@ Si tu utilisais l'ancienne version, qui remplaçait des fichiers d'OBSE64, réin
 
 Pour désinstaller, supprime `RefProtected.dll` dans `OblivionRemastered\Binaries\Win64\OBSE\Plugins`.
 
-## Moddeurs
+## Comment l'ajouter à mon mod ?
+
+Installe d'abord RefProtected comme un joueur, pour pouvoir tester ton mod. Ensuite :
 
 1. **Crée un objet marqueur** dans ton mod : un vêtement avec *Playable* décoché, sans emplacement, poids 0 et valeur 0.
 2. **Donne-le au PNJ** pour le protéger, et retire-le pour arrêter :
@@ -63,9 +73,13 @@ Pour désinstaller, supprime `RefProtected.dll` dans `OblivionRemastered\Binarie
 Le dossier `example` contient un modèle de chaque.
 
 À savoir :
+- Tes joueurs doivent aussi installer RefProtected : mets un lien vers lui sur la page de ton mod.
 - RefProtected n'a pas besoin d'être un prérequis obligatoire. Sans lui, l'objet ne fait rien.
 - Vider l'inventaire du PNJ par script retire aussi l'objet, donc la protection.
 - Le joueur n'est jamais protégé, même s'il porte un objet marqueur.
+- N'empile pas les objets marqueurs : vérifie `GetItemCount` avant `AddItem`, sinon un seul `RemoveItem` ne suffira pas.
+- Plusieurs mods peuvent protéger le même PNJ. Il reste protégé tant qu'il porte au moins un objet marqueur.
+- Évite de retirer l'objet pendant que le PNJ est inconscient. Ce cas n'a pas été testé.
 
 ## En cas de problème
 

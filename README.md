@@ -1,18 +1,26 @@
 # RefProtected
 
-An OBSE64 plugin for Oblivion Remastered that lets a mod protect **one specific NPC**.
+**RefProtected is a tool for mod authors.** It lets your mod protect one specific NPC in Oblivion Remastered,
+for example a recruited follower, without making every copy of that NPC essential.
 
-A protected NPC behaves like the game's own essential characters: they fall unconscious instead of dying,
-get back up, and show the essential crown. Other NPCs sharing the same base are not affected.
+**Players:** installed alone, it changes nothing in your game. You only need it if a mod you use asks for it.
 
-Mods control it with a marker item. While the NPC carries it, they are protected. There are no new script commands
-and no Construction Set patch, and the protection is kept in saved games.
+- [How to install it as a player?](#how-to-install-it-as-a-player)
+- [How to add it to my mod?](#how-to-add-it-to-my-mod)
 
 **[Download the latest version](https://github.com/MartinREVOL/RefProtected-OBSE64/releases/latest)**
 
-## Players
+## What does it do?
 
-On its own, this plugin changes nothing in your game. Install it if a mod you use supports it.
+A protected NPC behaves like the game's own essential characters: they fall unconscious instead of dying,
+get back up, and show the essential crown. Other NPCs sharing the same base still die normally.
+
+Your mod gives the NPC an invisible item, called a *marker item*. While the NPC carries it, they are protected.
+There are no new script commands and no Construction Set patch, and the protection is kept in saved games.
+
+## How to install it as a player?
+
+Install these files and the mod that asks for them. There is nothing to configure.
 
 Requirements:
 - Oblivion Remastered **1.512.105** (Steam)
@@ -41,7 +49,9 @@ If you used the old RefProtected build that replaced OBSE64 files, reinstall the
 
 To uninstall, delete `RefProtected.dll` from `OblivionRemastered\Binaries\Win64\OBSE\Plugins`.
 
-## Mod authors
+## How to add it to my mod?
+
+Install RefProtected as a player first, so you can test your mod. Then:
 
 1. **Create a marker item** in your plugin: clothing with *Playable* unchecked, no body slot, weight 0 and value 0.
 2. **Give it to the NPC** to protect them, and remove it to stop:
@@ -63,9 +73,13 @@ To uninstall, delete `RefProtected.dll` from `OblivionRemastered\Binaries\Win64\
 See the `example` folder for both files.
 
 Good to know:
+- Your players need to install RefProtected too, so link to it on your mod page.
 - RefProtected does not have to be a hard requirement. Without it, the marker item does nothing.
 - Emptying the NPC's inventory by script also removes the marker, and the protection with it.
 - The player is never protected, even when carrying a marker item.
+- Do not stack marker items: check `GetItemCount` before using `AddItem`, or one `RemoveItem` will not be enough.
+- Several mods can protect the same NPC. They stay protected while they carry at least one marker item.
+- Avoid removing the marker while the NPC is unconscious. This case has not been tested.
 
 ## Troubleshooting
 
