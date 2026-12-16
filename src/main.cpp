@@ -25,9 +25,11 @@ namespace
 		std::size_t size;
 	};
 
-	// Both blocks contain one call to IsEssential(Actor*).
+	// Each block contains one call to IsEssential(Actor*).
 	constexpr Block kDeathDecision{ "death decision", 0x065B9538, 0x10 };
 	constexpr Block kCrosshairIcon{ "crosshair icon", 0x06580616, 0x19 };
+	// When an actor is alive again, the game tells Unreal whether they were unconscious or resurrected.
+	constexpr Block kGettingUp{ "getting up", 0x065C8831, 0x0D };
 
 	using IsEssential_t = bool(RE::Actor*);
 	IsEssential_t* g_isEssential = nullptr;
@@ -66,10 +68,11 @@ namespace
 
 	bool InstallHooks()
 	{
-		// Check both places before changing either one.
+		// Check every place before changing any of them.
 		const auto death = FindCallSite(kDeathDecision);
 		const auto icon = FindCallSite(kCrosshairIcon);
-		if (!death || !icon) {
+		const auto gettingUp = FindCallSite(kGettingUp);
+		if (!death || !icon || !gettingUp) {
 			REX::ERROR("nothing was patched. Is the old RefProtected 1.x runtime still installed?");
 			return false;
 		}
@@ -79,7 +82,8 @@ namespace
 		auto& trampoline = REL::GetTrampoline();
 		trampoline.write_call<5>(*death, IsEssentialOrMarked);
 		trampoline.write_call<5>(*icon, IsEssentialOrMarked);
-		REX::INFO("hooks installed");
+		trampoline.write_call<5>(*gettingUp, IsEssentialOrMarked);
+		REX::INFO("3 hooks installed");
 		return true;
 	}
 
